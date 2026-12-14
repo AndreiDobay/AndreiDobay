@@ -1,0 +1,306 @@
+<!-- wp:html -->
+<style>.page-head{background:linear-gradient(135deg,#0b2a4a 0%,#103d6b 55%,#1e58bc 100%)!important}</style>
+<style>
+.npt-rc{--navy:#103d6b;--blue:#1e58bc;--ink:#1f2a37;--mut:#56616d;--ln:#e2e8f0;--pan:#f5f8fb;--ok:#1d7a46;--warn:#a1520b;font-family:Lato,Arial,sans-serif;font-size:15px;line-height:1.65;color:#4a5562;letter-spacing:.3px;max-width:1140px;margin:0 auto;text-align:left}
+.npt-rc *{box-sizing:border-box}
+.npt-rc p{margin:0 0 12px}
+.npt-rc a{color:var(--blue);text-decoration:none!important}
+.npt-rc a:hover{text-decoration:underline!important}
+.npt-rc .rc-kick{font:700 11px/1.4 Lato,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.npt-rc h2{font:600 clamp(22px,2.6vw,30px)/1.25 Montserrat,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none;margin:0 0 12px}
+.npt-rc h3{font:700 16px/1.35 Montserrat,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none;margin:0 0 6px}
+.npt-rc .rc-intro{max-width:760px;margin:0 auto 34px;text-align:center}
+.npt-rc .rc-intro p{color:#5b6672;font-size:16px}.npt-rc .rc-intro p.rc-kick{color:var(--blue);font-size:11px}
+/* worksheet */
+.npt-rc .rc-sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);border:1px solid var(--ln);background:#fff}
+.npt-rc .rc-in{padding:26px 28px 28px;border-right:1px solid var(--ln)}
+.npt-rc .rc-out{padding:26px 28px 28px;background:var(--pan)}
+.npt-rc .rc-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.npt-rc .rc-head .rc-ht{font:700 17px/1.2 Montserrat,sans-serif;color:var(--ink);margin:0}
+.npt-rc .rc-head span{font:700 10.5px/1 Lato,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.npt-rc .rc-row{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--ln)}
+.npt-rc .rc-row:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.npt-rc label.rc-lbl,.npt-rc .rc-lbl{display:flex;justify-content:space-between;gap:10px;font:700 10.5px/1.4 Lato,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.npt-rc .rc-lbl i{font-style:normal;font-weight:400;letter-spacing:.5px;text-transform:none;font-size:12px}
+.npt-rc .rc-num{display:flex;align-items:stretch;border:1px solid #c9d3df;background:#fff;max-width:260px}
+.npt-rc .rc-num:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.npt-rc .rc-num input{flex:1;min-width:0;border:0!important;outline:0;background:transparent;font:700 22px/1 Montserrat,sans-serif;color:var(--ink);padding:10px 12px;height:48px;margin:0;box-shadow:none!important;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.npt-rc .rc-num input::-webkit-inner-spin-button,.npt-rc .rc-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.npt-rc .rc-num .rc-u{display:flex;align-items:center;padding:0 12px;border-left:1px solid var(--ln);font:700 12px/1 Lato,sans-serif;letter-spacing:1px;color:var(--mut);background:#fafbfc}
+.npt-rc .rc-num select{border:0;border-left:1px solid var(--ln);background:#fafbfc;font:700 12px/1 Lato,sans-serif;letter-spacing:1px;color:var(--ink);padding:0 10px;height:48px;margin:0;cursor:pointer}
+.npt-rc .rc-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.npt-rc .rc-seg button{appearance:none;border:1px solid #c9d3df;background:#fff;color:var(--navy);font:700 11px/1 Lato,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:9px 12px;min-height:34px;border-radius:0;cursor:pointer;margin:0;box-shadow:none}
+.npt-rc .rc-seg button:hover{border-color:var(--blue)}
+.npt-rc .rc-seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.npt-rc .rc-seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.npt-rc .rc-pick{display:flex;align-items:stretch;border:1px solid #c9d3df;background:#fff;max-width:420px}
+.npt-rc .rc-pick select{flex:1;min-width:0;border:0;background:#fff;font:700 15px/1.2 Montserrat,sans-serif;color:var(--ink);padding:0 12px;height:46px;margin:0;cursor:pointer;letter-spacing:0}
+.npt-rc .rc-pick:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.npt-rc .rc-plink{display:none;margin:10px 0 0;font-size:13px}
+.npt-rc .rc-plink.on{display:block}
+.npt-rc .rc-plink a{font:700 11px/1.4 Lato,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.npt-rc .rc-sy3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
+.npt-rc .rc-sy3>div{padding:16px 18px 14px 0;border-bottom:1px solid var(--ln)}
+.npt-rc .rc-sy3>div+div{padding-left:18px;border-left:1px solid var(--ln)}
+.npt-rc .rc-sy3 b{display:block;font:700 18px/1.2 Montserrat,sans-serif;color:var(--navy);letter-spacing:0}
+.npt-rc .rc-sy3 small{display:block;font:700 10.5px/1.4 Lato,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:2px 0 8px}
+.npt-rc .rc-sy3 svg{display:block;width:100%;height:auto}
+.npt-rc .rc-sy3 p{font-size:13px;margin:6px 0 0;color:#5b6672}
+.npt-rc .rc-hint{font-size:12.5px;color:#76808b;margin:8px 0 0;line-height:1.5}
+/* results */
+.npt-rc .rc-big{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);background:#fff;margin-bottom:18px}
+.npt-rc .rc-big div{padding:16px 18px}
+.npt-rc .rc-big div+div{border-left:1px solid var(--ln)}
+.npt-rc .rc-big b{display:block;font:700 34px/1.05 Montserrat,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:0}
+.npt-rc .rc-big small{display:block;font:700 10.5px/1.4 Lato,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.npt-rc table.rc-t{width:100%;border-collapse:collapse;margin:0 0 18px;background:transparent;border:0}
+.npt-rc .rc-t th{font:700 10.5px/1.4 Lato,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px 8px 0;border:0;border-bottom:1px solid #cfd8e3;background:transparent}
+.npt-rc .rc-t td{font-size:13.5px;line-height:1.45;color:var(--ink);padding:10px 10px 10px 0;border:0;border-bottom:1px solid var(--ln);vertical-align:top;background:transparent}
+.npt-rc .rc-t td.v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.npt-rc .rc-t td.f{color:#76808b;font-size:12.5px;font-variant-numeric:tabular-nums}
+.npt-rc .rc-syr{background:#fff;border:1px solid var(--ln);padding:14px 16px 10px}
+.npt-rc .rc-syr svg{display:block;width:100%;height:auto}
+.npt-rc .rc-syr .rc-lbl{margin-bottom:4px}
+.npt-rc .rc-note{display:none;border-left:3px solid var(--warn);background:#fff;padding:10px 12px;margin:0 0 16px;font-size:13px;color:#5a3a12;line-height:1.5}
+.npt-rc .rc-note.on{display:block}
+/* content */
+.npt-rc .rc-sec{margin:56px 0 0}
+.npt-rc .rc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.npt-rc ol.rc-steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.npt-rc ol.rc-steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;margin:0;list-style:none}
+.npt-rc ol.rc-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font:700 13px/1.4 Montserrat,sans-serif;color:var(--blue);letter-spacing:1px}
+.npt-rc .rc-f{border-top:2px solid var(--ink)}
+.npt-rc .rc-f div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.npt-rc .rc-f dt,.npt-rc .rc-f .k{font:700 10.5px/1.6 Lato,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.npt-rc .rc-f code{font:700 14px/1.6 Montserrat,sans-serif;color:var(--ink);background:none;padding:0;letter-spacing:0}
+.npt-rc .rc-ex{overflow-x:auto}
+.npt-rc .rc-ex .rc-t{min-width:620px}
+.npt-rc .rc-faq{border-top:2px solid var(--ink)}
+.npt-rc .rc-faq>div{padding:18px 0;border-bottom:1px solid var(--ln)}
+.npt-rc .rc-faq p{margin:0}
+.npt-rc .rc-prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.npt-rc .rc-prods a{display:block;padding:16px 16px 14px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);color:var(--ink)}
+.npt-rc .rc-prods a:hover{background:var(--pan);text-decoration:none!important}
+.npt-rc .rc-prods strong{display:block;font:700 14px/1.35 Montserrat,sans-serif;color:var(--navy);letter-spacing:0}
+.npt-rc .rc-prods span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.npt-rc .rc-prods em{display:block;font:700 10.5px/1 Lato,sans-serif;font-style:normal;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-top:10px}
+.npt-rc .rc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.npt-rc a.rc-btn{display:inline-flex;align-items:center;min-height:42px;padding:12px 18px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:700 12px/1.2 Lato,sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none!important}
+.npt-rc a.rc-btn.gh{background:#fff;color:var(--blue)}
+.npt-rc a.rc-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.npt-rc .rc-ruo{margin:48px 0 0;border:1px solid var(--ln);border-top:2px solid var(--ink);padding:18px 20px;font-size:13px;line-height:1.6;color:#5b6672}
+.npt-rc .rc-ruo strong{display:block;font:700 10.5px/1.4 Lato,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+@media (max-width:900px){.npt-rc .rc-sheet{grid-template-columns:minmax(0,1fr)}.npt-rc .rc-in{border-right:0;border-bottom:1px solid var(--ln)}.npt-rc .rc-two{grid-template-columns:minmax(0,1fr)}.npt-rc .rc-prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.npt-rc .rc-sy3{grid-template-columns:minmax(0,1fr)}.npt-rc .rc-sy3>div,.npt-rc .rc-sy3>div+div{padding:14px 0;border-left:0}.npt-rc .rc-pick{max-width:none}.npt-rc .rc-in,.npt-rc .rc-out{padding:20px 16px}.npt-rc .rc-num{max-width:none}.npt-rc .rc-big b{font-size:28px}.npt-rc .rc-big div{padding:14px}.npt-rc .rc-t td.f,.npt-rc .rc-t th.f{display:none}.npt-rc .rc-f div{grid-template-columns:minmax(0,1fr);gap:2px}.npt-rc .rc-sec{margin-top:44px}.npt-rc .rc-intro{margin-bottom:24px}}
+</style>
+<div class="npt-rc" id="npt-rc">
+ <div class="rc-intro">
+  <p class="rc-kick">Lab tool &middot; Reconstitution math</p>
+  <h2>Peptide reconstitution calculator</h2>
+  <p>Enter the amount of peptide in the vial and the volume of Reconstitution Solution added. The worksheet returns the concentration, the volume that holds a given amount, and the matching mark on a U-100 insulin-style syringe.</p>
+ </div>
+
+ <div class="rc-sheet">
+  <form class="rc-in" onsubmit="return false" aria-label="Calculator inputs">
+   <div class="rc-head"><p class="rc-ht">Inputs</p><span>Pick a product or enter values</span></div>
+
+   <div class="rc-row">
+    <label class="rc-lbl" for="rc-prod">Product <i>optional, fills in step 1</i></label>
+    <div class="rc-pick"><select id="rc-prod">
+     <option value="">Custom vial</option>
+     <optgroup label="GLP-3RT (retatrutide)"><option value="10|https://neuropeptlabs.com/product/retatrutide-10mg-research-peptide/">GLP-3RT 10mg</option><option value="20|https://neuropeptlabs.com/product/retatrutide-20mg-neuropept-labs/">GLP-3RT 20mg</option><option value="30|https://neuropeptlabs.com/product/retatrutide-30mg-research-peptide/">GLP-3RT 30mg</option></optgroup>
+     <optgroup label="GLP-TZ (tirzepatide)"><option value="10|https://neuropeptlabs.com/product/glp-tz-10mg-tirzepatide/">GLP-TZ 10mg</option><option value="20|https://neuropeptlabs.com/product/glp-tz-20mg-tirzepatide/">GLP-TZ 20mg</option><option value="30|https://neuropeptlabs.com/product/glp-tz-30mg-tirzepatide/">GLP-TZ 30mg</option></optgroup>
+     <optgroup label="Single peptides"><option value="10|https://neuropeptlabs.com/product/mots-c-10mg/">MOTS-c 10mg</option><option value="10|https://neuropeptlabs.com/product/cjc-1295-no-dac/">CJC-1295 No DAC 10mg</option></optgroup>
+     <optgroup label="Blends (total mg)"><option value="70|https://neuropeptlabs.com/product/glow-peptide-70mg-research-blend/|b">GLOW blend 70mg</option><option value="80|https://neuropeptlabs.com/product/klow-80mg-research-blend/|b">KLOW blend 80mg</option></optgroup>
+    </select></div>
+    <p class="rc-plink" id="rc-plink"></p>
+   </div>
+
+   <div class="rc-row">
+    <label class="rc-lbl" for="rc-mg">1. Peptide in the vial <i>from the vial label or COA</i></label>
+    <div class="rc-num"><input id="rc-mg" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="rc-u">MG</span></div>
+    <div class="rc-seg" data-for="rc-mg" role="group" aria-label="Vial size">
+     <button type="button" data-v="5">5 mg</button><button type="button" data-v="10">10 mg</button><button type="button" data-v="20">20 mg</button><button type="button" data-v="30">30 mg</button>
+    </div>
+   </div>
+
+   <div class="rc-row">
+    <label class="rc-lbl" for="rc-ml">2. Reconstitution Solution added</label>
+    <div class="rc-num"><input id="rc-ml" type="number" inputmode="decimal" min="0" step="any" value="2"><span class="rc-u">ML</span></div>
+    <div class="rc-seg" data-for="rc-ml" role="group" aria-label="Solution volume">
+     <button type="button" data-v="1">1 mL</button><button type="button" data-v="2">2 mL</button><button type="button" data-v="3">3 mL</button><button type="button" data-v="5">5 mL</button>
+    </div>
+   </div>
+
+   <div class="rc-row">
+    <label class="rc-lbl" for="rc-amt">3. Amount to measure out</label>
+    <div class="rc-num"><input id="rc-amt" type="number" inputmode="decimal" min="0" step="any" value="250"><select id="rc-unit" aria-label="Unit"><option value="mcg" selected>MCG</option><option value="mg">MG</option></select></div>
+    <p class="rc-hint">1 mg = 1,000 mcg.</p>
+   </div>
+
+   <div class="rc-row">
+    <span class="rc-lbl" id="rc-syr-l">4. Syringe size (U-100)</span>
+    <div class="rc-seg" data-for="rc-cap" role="group" aria-labelledby="rc-syr-l">
+     <button type="button" data-v="0.3">0.3 mL &middot; 30 u</button><button type="button" data-v="0.5">0.5 mL &middot; 50 u</button><button type="button" data-v="1">1 mL &middot; 100 u</button>
+    </div>
+    <input type="hidden" id="rc-cap" value="1">
+   </div>
+  </form>
+
+  <div class="rc-out" aria-live="polite">
+   <div class="rc-head"><p class="rc-ht">Result</p><span id="rc-sum">10 mg / 2 mL</span></div>
+   <div class="rc-big">
+    <div><b id="rc-o-u">5.0</b><small>Units on a U-100 syringe</small></div>
+    <div><b id="rc-o-ml">0.050</b><small>mL to draw</small></div>
+   </div>
+   <p class="rc-note" id="rc-note"></p>
+   <table class="rc-t">
+    <thead><tr><th>Value</th><th>Result</th><th class="f">How it is calculated</th></tr></thead>
+    <tbody>
+     <tr><td>Concentration</td><td class="v" id="rc-o-c">5 mg/mL</td><td class="f" id="rc-f-c">10 mg &divide; 2 mL</td></tr>
+     <tr><td>Per syringe unit</td><td class="v" id="rc-o-pu">50 mcg</td><td class="f" id="rc-f-pu">5 mg/mL &divide; 100 units</td></tr>
+     <tr><td>Volume for the amount</td><td class="v" id="rc-o-v">0.050 mL</td><td class="f" id="rc-f-v">0.25 mg &divide; 5 mg/mL</td></tr>
+     <tr><td>Measures per vial</td><td class="v" id="rc-o-n">40</td><td class="f" id="rc-f-n">10 mg &divide; 0.25 mg</td></tr>
+    </tbody>
+   </table>
+   <div class="rc-syr">
+    <span class="rc-lbl">Syringe mark <i id="rc-syr-cap">1 mL, 100 units</i></span>
+    <svg id="rc-svg" viewBox="0 0 600 108" role="img" aria-label="U-100 syringe filled to the calculated mark"></svg>
+   </div>
+  </div>
+ </div>
+
+ <div class="rc-sec rc-two">
+  <div>
+   <p class="rc-kick">How to use it</p>
+   <h2>Using the calculator</h2>
+   <ol class="rc-steps">
+    <li>Read the peptide content of the vial from its label. Our <a href="https://neuropeptlabs.com/coa-library/">COA Library</a> lists the measured net content for every lot we ship.</li>
+    <li>Enter the volume of Reconstitution Solution added to the vial. More solution gives a lower concentration and larger, easier-to-read volumes.</li>
+    <li>Enter the amount you need to measure out, in mcg or mg.</li>
+    <li>Pick the syringe you use. The result shows the volume in mL and the matching mark in units.</li>
+   </ol>
+  </div>
+  <div>
+   <p class="rc-kick">The math</p>
+   <h2>Formulas used</h2>
+   <div class="rc-f">
+    <div><span class="k">Concentration</span><code>mg in vial &divide; mL of solution</code></div>
+    <div><span class="k">Volume to draw</span><code>amount (mg) &divide; concentration</code></div>
+    <div><span class="k">Syringe units</span><code>volume (mL) &times; 100</code></div>
+    <div><span class="k">Per unit</span><code>concentration &divide; 100</code></div>
+   </div>
+   <p class="rc-hint" style="margin-top:12px">A U-100 syringe holds 100 units in 1 mL, so 1 unit = 0.01 mL whatever the syringe size.</p>
+  </div>
+ </div>
+
+ <div class="rc-sec">
+  <p class="rc-kick">Reading your syringe</p>
+  <h2>What a syringe unit means</h2>
+  <p style="max-width:820px">On a U-100 insulin-style syringe, 1 unit is 0.01 mL, so 10 units = 0.1 mL and 100 units = 1 mL. A unit is the same volume on every U-100 syringe. Smaller syringes hold fewer units, and their marks sit further apart, which makes small volumes easier to read. The three common sizes below are each filled to 20 units (0.20 mL).</p>
+  <div class="rc-sy3">
+   <div><b>0.3 mL</b><small>30 units max</small><svg class="rc-sx" data-cap="30" viewBox="0 0 600 108" role="img" aria-label="0.3 mL syringe filled to 20 units"></svg><p>Marks every 1 unit, often half units. Best for volumes under 0.3 mL.</p></div>
+   <div><b>0.5 mL</b><small>50 units max</small><svg class="rc-sx" data-cap="50" viewBox="0 0 600 108" role="img" aria-label="0.5 mL syringe filled to 20 units"></svg><p>Marks every 1 unit. Fits volumes up to 0.5 mL.</p></div>
+   <div><b>1 mL</b><small>100 units max</small><svg class="rc-sx" data-cap="100" viewBox="0 0 600 108" role="img" aria-label="1 mL syringe filled to 20 units"></svg><p>Marks every 2 units. Use it for volumes over 0.5 mL.</p></div>
+  </div>
+ </div>
+
+ <div class="rc-sec">
+  <p class="rc-kick">Worked examples</p>
+  <h2>Common vial and volume combinations</h2>
+  <div class="rc-ex">
+   <table class="rc-t">
+    <thead><tr><th>Peptide in vial</th><th>Solution added</th><th>Concentration</th><th>1 unit holds</th><th>250 mcg</th><th>1 mg</th></tr></thead>
+    <tbody>
+     <tr><td>5 mg</td><td>2 mL</td><td class="v">2.5 mg/mL</td><td>25 mcg</td><td>10 units (0.10 mL)</td><td>40 units (0.40 mL)</td></tr>
+     <tr><td>10 mg</td><td>2 mL</td><td class="v">5 mg/mL</td><td>50 mcg</td><td>5 units (0.05 mL)</td><td>20 units (0.20 mL)</td></tr>
+     <tr><td>10 mg</td><td>3 mL</td><td class="v">3.33 mg/mL</td><td>33.3 mcg</td><td>7.5 units (0.075 mL)</td><td>30 units (0.30 mL)</td></tr>
+     <tr><td>20 mg</td><td>2 mL</td><td class="v">10 mg/mL</td><td>100 mcg</td><td>2.5 units (0.025 mL)</td><td>10 units (0.10 mL)</td></tr>
+     <tr><td>30 mg</td><td>3 mL</td><td class="v">10 mg/mL</td><td>100 mcg</td><td>2.5 units (0.025 mL)</td><td>10 units (0.10 mL)</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="rc-sec">
+  <p class="rc-kick">Questions</p>
+  <h2>Peptide calculator FAQ</h2>
+  <div class="rc-faq">
+   <div><h3>What does a peptide reconstitution calculator do?</h3><p>It converts a lyophilized vial into a known concentration. From the peptide content and the volume of solution added, it works out how much liquid holds a given amount, in mL and in syringe units.</p></div>
+   <div><h3>How many units is 0.1 mL?</h3><p>On a U-100 syringe, 0.1 mL is 10 units. Every unit is 0.01 mL, so 0.25 mL is 25 units and 0.5 mL is 50 units.</p></div>
+   <div><h3>Does adding more solution change the amount of peptide?</h3><p>No. The vial holds the same number of milligrams whatever volume you add. More solution lowers the concentration, so each unit holds less and you draw a larger volume for the same amount.</p></div>
+   <div><h3>Can I use it for a blend such as GLOW or KLOW?</h3><p>The math works on the total milligrams in the vial. For a blend, each component's concentration depends on its share of the total, which is listed on the product page and the COA.</p></div>
+   <div><h3>Which Reconstitution Solution comes with an order?</h3><p>Every NeuroPept Labs order ships with a complimentary vial of Reconstitution Solution for laboratory use. No code is needed.</p></div>
+  </div>
+ </div>
+
+ <div class="rc-sec">
+  <p class="rc-kick">Single-peptide vials</p>
+  <h2>Vial sizes in our catalog</h2>
+  <div class="rc-prods">
+   <a href="https://neuropeptlabs.com/product/retatrutide-10mg-research-peptide/"><strong>GLP-3RT 10mg</strong><span>Retatrutide. Also 20mg and 30mg</span><em>View product &rarr;</em></a>
+   <a href="https://neuropeptlabs.com/product/glp-tz-10mg-tirzepatide/"><strong>GLP-TZ 10mg</strong><span>Tirzepatide. Also 20mg and 30mg</span><em>View product &rarr;</em></a>
+   <a href="https://neuropeptlabs.com/product/mots-c-10mg/"><strong>MOTS-c 10mg</strong><span>Single-peptide vial</span><em>View product &rarr;</em></a>
+   <a href="https://neuropeptlabs.com/product/cjc-1295-no-dac/"><strong>CJC-1295 No DAC 10mg</strong><span>Single-peptide vial</span><em>View product &rarr;</em></a>
+  </div>
+  <div class="rc-btns"><a class="rc-btn" href="https://neuropeptlabs.com/coa-library/">See lab results (COA)</a><a class="rc-btn gh" href="https://neuropeptlabs.com/sale/">Shop all peptides</a></div>
+ </div>
+
+ <div class="rc-ruo">
+  <strong>For laboratory research use only</strong>
+  This calculator performs unit conversions for in vitro laboratory work. It does not give dosing guidance and is not medical advice. All NeuroPept Labs products are sold for research use only and are not for human or veterinary use.
+ </div>
+</div>
+<script>
+(function(){
+ var R=document.getElementById('npt-rc');if(!R)return;
+ var $=function(i){return document.getElementById(i)};
+ var prod=$('rc-prod'),pl=$('rc-plink'),mg=$('rc-mg'),ml=$('rc-ml'),amt=$('rc-amt'),unit=$('rc-unit'),cap=$('rc-cap');
+ function n(v){v=parseFloat(String(v).replace(',','.'));return isFinite(v)&&v>0?v:0}
+ function f(x,d){if(!isFinite(x))return'\u2013';var s=x.toFixed(d);if(d>0&&s.indexOf('.')>-1)s=s.replace(/0+$/,'').replace(/\.$/,'');return Number(s).toLocaleString('en-US',{maximumFractionDigits:d})}
+ function fu(x){return x>=10?f(x,1):f(x,2)}
+ function mcg(x){return x>=1000?f(x/1000,3)+' mg':f(x,x<10?2:1)+' mcg'}
+ function seg(){R.querySelectorAll('.rc-seg').forEach(function(g){var t=$(g.getAttribute('data-for'));g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(parseFloat(b.getAttribute('data-v'))===parseFloat(t.value)))})})}
+ function syr(units,capU,el){
+  var x0=70,x1=530,W=x1-x0,y0=34,h=36,s='',step=capU>50?2:1,lab=capU>50?10:5;
+  var fill=Math.min(units,capU)/capU*W;
+  s+='<rect x="18" y="'+(y0+h/2-4)+'" width="'+(x0-18)+'" height="8" fill="#c9d3df"/>';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+h+'" fill="#fff" stroke="#1f2a37" stroke-width="1.5"/>';
+  if(units>0)s+='<rect x="'+x0+'" y="'+(y0+1)+'" width="'+fill.toFixed(1)+'" height="'+(h-2)+'" fill="#1e58bc" fill-opacity=".22"/>';
+  for(var u=0;u<=capU;u+=step){var x=x0+u/capU*W,big=u%lab===0;s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+y0+'" y2="'+(y0+(big?14:8))+'" stroke="#1f2a37" stroke-width="'+(big?1.2:.7)+'"/>';if(big)s+='<text x="'+x.toFixed(1)+'" y="'+(y0+h+22)+'" font-family="Lato,Arial" font-size="15" fill="#56616d" text-anchor="middle">'+u+'</text>'}
+  s+='<rect x="'+x1+'" y="'+(y0-6)+'" width="10" height="'+(h+12)+'" fill="#1f2a37"/><rect x="'+(x1+10)+'" y="'+(y0+h/2-3)+'" width="40" height="6" fill="#1f2a37"/><rect x="'+(x1+50)+'" y="'+(y0-2)+'" width="6" height="'+(h+4)+'" fill="#1f2a37"/>';
+  if(units>0&&units<=capU){var mx=x0+fill;s+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+(y0-10)+'" y2="'+(y0+h)+'" stroke="#103d6b" stroke-width="2"/><text x="'+mx.toFixed(1)+'" y="'+(y0-14)+'" font-family="Montserrat,Arial" font-weight="700" font-size="17" fill="#103d6b" text-anchor="middle">'+fu(units)+' u</text>'}
+  (el||$('rc-svg')).innerHTML=s;
+ }
+ function calc(){
+  var M=n(mg.value),V=n(ml.value),A=n(amt.value),C=n(cap.value)||1,capU=Math.round(C*100);
+  var Amg=unit.value==='mcg'?A/1000:A,conc=V?M/V:0,vol=conc?Amg/conc:0,u=vol*100,per=conc*10,cnt=Amg?Math.floor(M/Amg+1e-9):0;
+  $('rc-sum').textContent=(M?f(M,2):'\u2013')+' mg / '+(V?f(V,2):'\u2013')+' mL';
+  $('rc-o-u').textContent=conc&&A?fu(u):'\u2013';
+  $('rc-o-ml').textContent=conc&&A?vol.toFixed(vol<0.1?3:2):'\u2013';
+  $('rc-o-c').textContent=conc?f(conc,conc<10?3:2)+' mg/mL':'\u2013';
+  $('rc-f-c').textContent=f(M,2)+' mg \u00f7 '+f(V,2)+' mL';
+  $('rc-o-pu').textContent=conc?mcg(per):'\u2013';
+  $('rc-f-pu').textContent=(conc?f(conc,3):'\u2013')+' mg/mL \u00f7 100 units';
+  $('rc-o-v').textContent=conc&&A?vol.toFixed(3)+' mL':'\u2013';
+  $('rc-f-v').textContent=f(Amg,4)+' mg \u00f7 '+(conc?f(conc,3):'\u2013')+' mg/mL';
+  $('rc-o-n').textContent=cnt?String(cnt):'\u2013';
+  $('rc-f-n').textContent=f(M,2)+' mg \u00f7 '+f(Amg,4)+' mg';
+  $('rc-syr-cap').textContent=f(C,1)+' mL, '+capU+' units';
+  var note=$('rc-note'),msg='';
+  if(conc&&A&&Amg>M)msg='The amount is larger than the peptide in the vial.';
+  else if(conc&&A&&u>capU)msg='This needs '+fu(u)+' units, more than a '+capU+'-unit syringe holds. Choose a larger syringe or add less solution.';
+  else if(conc&&A&&u<2)msg='Below 2 units the marks are hard to read accurately. Adding more Reconstitution Solution gives a larger volume for the same amount.';
+  note.textContent=msg;note.className='rc-note'+(msg?' on':'');
+  syr(conc&&A?u:0,capU);seg();
+  var pv=prod.value.split('|');if(prod.value&&parseFloat(pv[0])!==M){prod.value='';pv=['']}
+  if(prod.value){var nm=prod.options[prod.selectedIndex].text;pl.innerHTML='';var a=document.createElement('a');a.href=pv[1];a.textContent='View '+nm+' \u2192';pl.appendChild(a);if(pv[2]){var sp=document.createElement('span');sp.textContent=' Blend: the result is for the total mg in the vial.';pl.appendChild(sp)}pl.className='rc-plink on'}else{pl.className='rc-plink'}
+ }
+ R.querySelectorAll('.rc-seg button').forEach(function(b){b.addEventListener('click',function(){var t=$(b.parentNode.getAttribute('data-for'));t.value=b.getAttribute('data-v');calc()})});
+ prod.addEventListener('change',function(){if(prod.value){mg.value=prod.value.split('|')[0]}calc()});
+ R.querySelectorAll('.rc-sx').forEach(function(s){syr(20,parseInt(s.getAttribute('data-cap'),10),s)});
+ [mg,ml,amt,unit].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+ calc();
+})();
+</script>
+<!-- /wp:html -->
